@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker System — Personal Finance Management</title>
+  <meta name="description" content="A secure, full-stack personal finance management system for tracking multi-account balances, budgets, savings goals, recurring bills, and financial reports.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="landing-container nav-inner">
+      <a href="/index.html" class="brand-link">
+        <img src="/assets/logo.svg" alt="Expense Tracker System logo" width="32" height="32">
+        <span>Expense<span class="brand-accent">Tracker</span></span>
+      </a>
+
+      <nav class="landing-links" aria-label="Landing page navigation">
+        <a href="#features">Features</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+
+      <div class="landing-actions">
+        <button type="button" class="icon-btn" id="landingThemeBtn" aria-label="Toggle theme" title="Toggle theme">
+          <i data-lucide="sun" id="themeIconSun"></i>
+          <i data-lucide="moon" id="themeIconMoon"></i>
+        </button>
+        <a href="/login.html" class="btn btn-secondary btn-sm" id="navLoginLink">Sign In</a>
+        <a href="/register.html" class="btn btn-primary btn-sm" id="navRegisterLink">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="landing-container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <i data-lucide="shield-check" style="width:15px;height:15px;"></i>
+            <span>IIT Patna CS Capstone-II Project</span>
+          </div>
+          <h1 class="hero-title">Personal Finance Tracking Built for Accuracy and Clarity</h1>
+          <p class="hero-desc">
+            Expense Tracker System helps you record income, expenses, and transfers across multiple accounts, manage monthly category budgets, track savings goals, monitor recurring bills, and export verified PDF and CSV reports.
+          </p>
+          <div class="hero-cta">
+            <a href="/register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+            <a href="/login.html" class="btn btn-secondary btn-lg">Sign In to Dashboard</a>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="System capabilities overview">
+          <div class="hero-panel-header">
+            <span class="fw-600">Core System Architecture</span>
+            <span class="badge badge-income">Production Ready</span>
+          </div>
+          <div class="architecture-list">
+            <div class="arch-item">
+              <div class="arch-icon"><i data-lucide="database"></i></div>
+              <div>
+                <h4>Integer Minor-Unit Ledger</h4>
+                <p>Monetary values are stored as integer paise in MongoDB to prevent floating-point rounding drift.</p>
+              </div>
+            </div>
+            <div class="arch-item">
+              <div class="arch-icon"><i data-lucide="lock"></i></div>
+              <div>
+                <h4>Cookie-Based JWT &amp; CSRF Security</h4>
+                <p>HTTP-only JWT cookies, bcrypt password hashing, rate limiting, Helmet headers, and per-user data isolation.</p>
+              </div>
+            </div>
+            <div class="arch-item">
+              <div class="arch-icon"><i data-lucide="bar-chart-3"></i></div>
+              <div>
+                <h4>Real-Time Aggregation Analytics</h4>
+                <p>Charts and summaries are computed directly from your persisted MongoDB records with zero mock figures.</p>
+              </div>
+            </div>
+            <div class="arch-item">
+              <div class="arch-icon"><i data-lucide="file-spreadsheet"></i></div>
+              <div>
+                <h4>Safe CSV Import &amp; PDF Reporting</h4>
+                <p>Preview and validate CSV imports with duplicate detection, and download formula-safe CSV or PDFKit reports.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="landing-section" id="features">
+      <div class="landing-container">
+        <div class="section-header">
+          <div class="section-kicker">Features</div>
+          <h2 class="section-title">Complete Personal Finance Management</h2>
+          <p class="section-desc">Every workflow is backed by RESTful Express APIs and validated MongoDB collections.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="arrow-left-right"></i></div>
+            <h3>Transaction Ledger</h3>
+            <p>Track income, expenses, and internal transfers with custom categories, tags, search, sorting, filtering, and pagination.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="landmark"></i></div>
+            <h3>Multi-Account Support</h3>
+            <p>Manage cash wallets, bank accounts, savings accounts, digital wallets, and credit card liabilities accurately.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="pie-chart"></i></div>
+            <h3>Monthly Category Budgets</h3>
+            <p>Set spending limits with utilization bars, threshold warnings, exceeded alerts, and a customizable 50/30/20 guide.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="target"></i></div>
+            <h3>Savings Goals</h3>
+            <p>Define target amounts and dates, record contributions as transfers or earmarks, and track required monthly savings.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="calendar-clock"></i></div>
+            <h3>Bills &amp; Subscriptions</h3>
+            <p>Schedule weekly, monthly, quarterly, or yearly bills with overdue indicators and duplicate-proof payment recording.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="file-text"></i></div>
+            <h3>Analytics, CSV &amp; PDF Reports</h3>
+            <p>Analyze spending across daily to yearly windows, import bank CSVs safely, and generate downloadable PDF summaries.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="landing-section" id="benefits">
+      <div class="landing-container">
+        <div class="section-header">
+          <div class="section-kicker">Benefits</div>
+          <h2 class="section-title">Why Structured Financial Tracking Matters</h2>
+          <p class="section-desc">Clear visibility into your cash flow supports informed financial habits.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="arch-icon"><i data-lucide="check-circle-2"></i></div>
+            <div>
+              <h3>Consistent Balance Accounting</h3>
+              <p>Transfers move funds between accounts without inflating income or expenses. Credit card repayments reduce liabilities without double counting.</p>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="arch-icon"><i data-lucide="shield"></i></div>
+            <div>
+              <h3>Strict User Privacy &amp; Isolation</h3>
+              <p>Every database query is scoped to the authenticated user ID. Passwords are never stored in plain text or exposed in API responses.</p>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="arch-icon"><i data-lucide="indian-rupee"></i></div>
+            <div>
+              <h3>Indian Currency &amp; Multi-Currency Safety</h3>
+              <p>Built with INR formatting (₹1,25,000) by default. Mixed currencies are never summed blindly without valid conversion rates.</p>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="arch-icon"><i data-lucide="bell-ring"></i></div>
+            <div>
+              <h3>Proactive Persistent Alerts</h3>
+              <p>Receive deduplicated in-app notifications (and optional email alerts when SMTP is configured) for budgets, bills, and goal milestones.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="landing-section" id="how-it-works">
+      <div class="landing-container">
+        <div class="section-header">
+          <div class="section-kicker">How It Works</div>
+          <h2 class="section-title">Start Managing Your Finances in Four Steps</h2>
+          <p class="section-desc">No pre-filled fake data — your dashboard reflects only the records you create.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Register Securely</h3>
+            <p>Create your account with email verification checks, strong password rules, and HTTP-only session cookies.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Add Your Accounts</h3>
+            <p>Configure your bank accounts, cash wallet, savings account, digital wallet, or credit cards with opening balances.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Log or Import Entries</h3>
+            <p>Add daily transactions manually or upload a CSV file with preview, validation, and duplicate prevention.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Review Budgets &amp; Reports</h3>
+            <p>Monitor dashboards, set category budgets, track savings goals, and download PDF reports for any period.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <section class="cta-band">
+      <div class="landing-container">
+        <h2 class="section-title">Ready to Organize Your Personal Finances?</h2>
+        <p class="section-desc" style="max-width:520px;margin:0 auto 24px;">Sign up to access your private financial workspace with real database persistence and secure reporting.</p>
+        <div class="hero-cta" style="justify-content:center;">
+          <a href="/register.html" class="btn btn-primary btn-lg">Create Account</a>
+          <a href="/login.html" class="btn btn-secondary btn-lg">Sign In</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-container footer-inner">
+      <div class="brand-link" style="font-size:14.5px;">
+        <img src="/assets/logo.svg" alt="Expense Tracker System logo" width="24" height="24">
+        <span>Expense Tracker System</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="/login.html">Sign In</a>
+        <a href="/register.html">Register</a>
+      </div>
+      <div class="text-muted" style="font-size:12.5px;">
+        B.Sc. / B.Tech CS Capstone-II Project &bull; IIT Patna
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>

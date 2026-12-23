@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="app-main">
+      <div id="topbarMount"></div>
+      <main class="page-content">
+        <div class="grid-2">
+          <!-- Profile & Preferences -->
+          <div class="card">
+            <div class="card-header"><div><h2 class="card-title">Profile &amp; Preferences</h2><p class="card-subtitle">Default currency is Indian Rupee (INR)</p></div></div>
+            <form id="profileSettingsForm">
+              <div class="form-group">
+                <label for="setName" class="form-label">Full Name</label>
+                <input type="text" id="setName" class="input-control" minlength="2" maxlength="80" required>
+              </div>
+              <div class="form-group">
+                <label for="setEmail" class="form-label">Email Address</label>
+                <input type="email" id="setEmail" class="input-control" disabled>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="setCurrency" class="form-label">Default Currency</label>
+                  <select id="setCurrency" class="select-control">
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="setTheme" class="form-label">Theme</label>
+                  <select id="setTheme" class="select-control">
+                    <option value="dark">Dark Mode</option>
+                    <option value="light">Light Mode</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="setTimezone" class="form-label">Timezone</label>
+                <select id="setTimezone" class="select-control">
+                  <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                  <option value="UTC">UTC</option>
+                  <option value="America/New_York">America/New_York (EST/EDT)</option>
+                  <option value="Europe/London">Europe/London (GMT/BST)</option>
+                  <option value="Asia/Singapore">Asia/Singapore (SGT)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Preferences</button>
+            </form>
+          </div>
+
+          <!-- Change Password -->
+          <div class="card">
+            <div class="card-header"><div><h2 class="card-title">Security &amp; Password</h2><p class="card-subtitle">Changing password revokes other active sessions</p></div></div>
+            <form id="changePasswordForm">
+              <div class="form-group">
+                <label for="curPassword" class="form-label">Current Password</label>
+                <input type="password" id="curPassword" class="input-control" autocomplete="current-password" required>
+              </div>
+              <div class="form-group">
+                <label for="newPassword" class="form-label">New Password</label>
+                <input type="password" id="newPassword" class="input-control" autocomplete="new-password" required>
+                <div class="form-hint">Minimum 8 chars with uppercase, lowercase, and numbers.</div>
+              </div>
+              <div class="form-group">
+                <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+                <input type="password" id="confirmNewPassword" class="input-control" autocomplete="new-password" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Notification Preferences -->
+        <div class="card mb-3">
+          <div class="card-header"><div><h2 class="card-title">Notification Preferences</h2><p class="card-subtitle">Choose which alerts you want to receive</p></div></div>
+          <form id="notifPrefsForm">
+            <div class="grid-2 mb-2">
+              <div>
+                <div class="checkbox-row"><label for="prefBudgetAlerts">Approaching &amp; exceeded budget alerts</label><input type="checkbox" id="prefBudgetAlerts"></div>
+                <div class="checkbox-row"><label for="prefBillReminders">Upcoming &amp; overdue bill reminders</label><input type="checkbox" id="prefBillReminders"></div>
+                <div class="checkbox-row"><label for="prefGoalMilestones">Completed savings goal milestones</label><input type="checkbox" id="prefGoalMilestones"></div>
+              </div>
+              <div>
+                <div class="checkbox-row"><label for="prefSecurityAlerts">Account security events</label><input type="checkbox" id="prefSecurityAlerts"></div>
+                <div class="checkbox-row"><label for="prefEmailEnabled">Send email alerts (when SMTP is configured)</label><input type="checkbox" id="prefEmailEnabled"></div>
+                <div class="form-row mt-2">
+                  <div class="form-group mb-0">
+                    <label for="prefBudgetThreshold" class="form-label">Budget Alert Threshold (%)</label>
+                    <input type="number" id="prefBudgetThreshold" class="input-control" min="10" max="100">
+                  </div>
+                  <div class="form-group mb-0">
+                    <label for="prefBillDays" class="form-label">Bill Reminder Days Before</label>
+                    <input type="number" id="prefBillDays" class="input-control" min="0" max="30">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Notification Settings</button>
+          </form>
+        </div>
+
+        <!-- Data Export & Danger Zone -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div><h2 class="card-title">Export Personal Data</h2><p class="card-subtitle">Download all your records as structured JSON</p></div></div>
+            <p class="text-secondary" style="font-size:13px;">Includes your profile, accounts, categories, transactions, budgets, savings goals, bills, and notifications.</p>
+            <button type="button" class="btn btn-secondary" id="exportDataBtn"><i data-lucide="download"></i> Export My Data (JSON)</button>
+          </div>
+
+          <div class="card" style="border-color:rgba(239,68,68,0.35);">
+            <div class="card-header"><div><h2 class="card-title text-expense">Delete Account</h2><p class="card-subtitle">Permanently erase your account and all financial data</p></div></div>
+            <p class="text-secondary" style="font-size:13px;">This action is irreversible. Type <strong>DELETE</strong> below to confirm.</p>
+            <form id="deleteAccountForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <input type="text" id="deleteConfirmInput" class="input-control" placeholder="Type DELETE" style="max-width:200px;" required>
+              <button type="submit" class="btn btn-danger"><i data-lucide="trash-2"></i> Permanently Delete Account</button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <a href="/index.html" class="brand-link">
+      <img src="/assets/logo.svg" alt="Expense Tracker System logo" width="30" height="30">
+      <span>Expense<span class="brand-accent">Tracker</span></span>
+    </a>
+    <button type="button" class="icon-btn" id="authThemeBtn" aria-label="Toggle theme">
+      <i data-lucide="sun" id="themeIconSun"></i>
+      <i data-lucide="moon" id="themeIconMoon"></i>
+    </button>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to access your Expense Tracker System dashboard.</p>
+
+      <div id="loginAlert" class="alert alert-danger hidden" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">Email address</label>
+          <input type="email" id="loginEmail" name="email" class="input-control" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Password</label>
+          <div class="password-field">
+            <input type="password" id="loginPassword" name="password" class="input-control" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-target="loginPassword" aria-label="Show password">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-row-between">
+          <span class="text-muted" style="font-size:12px;">Secured via HTTP-only cookies</span>
+          <a href="/forgot-password.html" class="auth-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary auth-submit">Sign In</button>
+      </form>
+
+      <div id="googleAuthSection" class="hidden">
+        <div class="auth-divider">or continue with</div>
+        <div id="googleSignInBtn" style="display:flex;justify-content:center;"></div>
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="/register.html" class="auth-link">Create one</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<aside class="sidebar" id="appSidebar" aria-label="Primary navigation">
+  <div class="sidebar-brand">
+    <a href="/dashboard.html" class="brand-link">
+      <img src="/assets/logo.svg" alt="Expense Tracker System logo" class="brand-logo" width="32" height="32">
+      <span class="brand-text">Expense<span class="brand-accent">Tracker</span></span>
+    </a>
+    <button type="button" class="icon-btn sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation menu">
+      <i data-lucide="x"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">Overview</div>
+    <a href="/dashboard.html" class="nav-item" data-nav="dashboard">
+      <i data-lucide="layout-dashboard"></i>
+      <span>Overview</span>
+    </a>
+    <a href="/transactions.html" class="nav-item" data-nav="transactions">
+      <i data-lucide="arrow-left-right"></i>
+      <span>Transactions</span>
+    </a>
+    <a href="/accounts.html" class="nav-item" data-nav="accounts">
+      <i data-lucide="landmark"></i>
+      <span>Accounts</span>
+    </a>
+
+    <div class="nav-group-label">Planning</div>
+    <a href="/budgets.html" class="nav-item" data-nav="budgets">
+      <i data-lucide="pie-chart"></i>
+      <span>Budgets</span>
+    </a>
+    <a href="/goals.html" class="nav-item" data-nav="goals">
+      <i data-lucide="target"></i>
+      <span>Savings Goals</span>
+    </a>
+    <a href="/bills.html" class="nav-item" data-nav="bills">
+      <i data-lucide="calendar-clock"></i>
+      <span>Bills &amp; Subscriptions</span>
+    </a>
+
+    <div class="nav-group-label">Insights</div>
+    <a href="/analytics.html" class="nav-item" data-nav="analytics">
+      <i data-lucide="bar-chart-3"></i>
+      <span>Analytics</span>
+    </a>
+    <a href="/reports.html" class="nav-item" data-nav="reports">
+      <i data-lucide="file-text"></i>
+      <span>Reports</span>
+    </a>
+    <a href="/notifications.html" class="nav-item" data-nav="notifications">
+      <i data-lucide="bell"></i>
+      <span>Notifications</span>
+      <span class="nav-badge hidden" id="sidebarUnreadBadge">0</span>
+    </a>
+
+    <div class="nav-group-label">Account</div>
+    <a href="/settings.html" class="nav-item" data-nav="settings">
+      <i data-lucide="settings"></i>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button type="button" class="nav-item logout-btn" id="sidebarLogoutBtn">
+      <i data-lucide="log-out"></i>
+      <span>Logout</span>
+    </button>
+  </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>

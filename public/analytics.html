@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="app-main">
+      <div id="topbarMount"></div>
+      <main class="page-content">
+        <div class="page-toolbar">
+          <div class="toolbar-group">
+            <div class="tabs mb-0" id="granularityTabs">
+              <button type="button" class="tab-btn" data-gran="day">Daily</button>
+              <button type="button" class="tab-btn" data-gran="week">Weekly</button>
+              <button type="button" class="tab-btn active" data-gran="month">Monthly</button>
+              <button type="button" class="tab-btn" data-gran="year">Yearly</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <select id="analyticsCurrencySelect" class="select-control select-compact" aria-label="Currency">
+              <option value="INR">INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+            <span id="analyticsPeriodLabel" class="badge badge-neutral">This Month</span>
+          </div>
+        </div>
+
+        <div id="analyticsCustomBar" class="custom-range-bar hidden">
+          <div>
+            <label for="anStartDate" class="form-label">Start Date</label>
+            <input type="date" id="anStartDate" class="input-control">
+          </div>
+          <div>
+            <label for="anEndDate" class="form-label">End Date</label>
+            <input type="date" id="anEndDate" class="input-control">
+          </div>
+          <button type="button" class="btn btn-primary" id="applyAnCustomBtn">Apply</button>
+        </div>
+
+        <!-- Analytics Summary Metrics -->
+        <section class="grid-kpi">
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Average Daily Spending</span><span class="kpi-icon expense"><i data-lucide="calendar"></i></span></div>
+            <div class="kpi-value" id="anAvgDaily">—</div>
+            <div class="kpi-meta" id="anDaySpanMeta">Across selected window</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Income vs Prior Period</span><span class="kpi-icon income"><i data-lucide="trending-up"></i></span></div>
+            <div class="kpi-value text-income" id="anIncome">—</div>
+            <div class="kpi-meta" id="anIncomeDelta">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Expenses vs Prior Period</span><span class="kpi-icon expense"><i data-lucide="trending-down"></i></span></div>
+            <div class="kpi-value text-expense" id="anExpense">—</div>
+            <div class="kpi-meta" id="anExpenseDelta">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Net Savings</span><span class="kpi-icon"><i data-lucide="piggy-bank"></i></span></div>
+            <div class="kpi-value" id="anNetSavings">—</div>
+            <div class="kpi-meta" id="anSavingsRate">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Highest Spending Category</span><span class="kpi-icon warning"><i data-lucide="arrow-up-circle"></i></span></div>
+            <div class="kpi-value" id="anHighestCat" style="font-size:19px;">—</div>
+            <div class="kpi-meta" id="anHighestCatAmt">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Lowest Spending Category</span><span class="kpi-icon income"><i data-lucide="arrow-down-circle"></i></span></div>
+            <div class="kpi-value" id="anLowestCat" style="font-size:19px;">—</div>
+            <div class="kpi-meta" id="anLowestCatAmt">—</div>
+          </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header"><div><h2 class="card-title">Income vs Expense Analysis</h2><p class="card-subtitle" id="anSeriesSub">Grouped by selected interval</p></div></div>
+            <div class="chart-container">
+              <canvas id="anTimeSeriesChart"></canvas>
+              <div class="chart-empty hidden" id="anTimeSeriesEmpty">No transactions in this period.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><h2 class="card-title">Savings Trend</h2><p class="card-subtitle">Net cash flow across intervals</p></div></div>
+            <div class="chart-container">
+              <canvas id="anSavingsChart"></canvas>
+              <div class="chart-empty hidden" id="anSavingsEmpty">No transactions in this period.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header"><div><h2 class="card-title">Category-wise Spending</h2><p class="card-subtitle">Distribution of actual expenses</p></div></div>
+            <div class="chart-container">
+              <canvas id="anCategoryChart"></canvas>
+              <div class="chart-empty hidden" id="anCategoryEmpty">No expenses recorded in this period.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><h2 class="card-title">Account-wise Spending</h2><p class="card-subtitle">Total outflows per payment account</p></div></div>
+            <div class="chart-container">
+              <canvas id="anAccountChart"></canvas>
+              <div class="chart-empty hidden" id="anAccountEmpty">No account expenses in this period.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header"><div><h2 class="card-title">12-Month Expense Comparison</h2><p class="card-subtitle">Month-over-month historical spending</p></div></div>
+            <div class="chart-container">
+              <canvas id="anMonthlyCompareChart"></canvas>
+              <div class="chart-empty hidden" id="anMonthlyEmpty">No historical records available yet.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><h2 class="card-title">Budget vs Actual Expenses</h2><p class="card-subtitle">Category limits compared to actual outflows</p></div></div>
+            <div class="chart-container">
+              <canvas id="anBudgetActualChart"></canvas>
+              <div class="chart-empty hidden" id="anBudgetEmpty">Configure monthly budgets to compare against actual spending.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/vendor/chart.umd.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/analytics.js"></script>
+</body>
+</html>

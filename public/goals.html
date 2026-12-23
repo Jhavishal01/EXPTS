@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings Goals — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="app-main">
+      <div id="topbarMount"></div>
+      <main class="page-content">
+        <div class="page-toolbar">
+          <div class="text-secondary" style="font-size:13px;">Contributions from a different account are recorded as internal transfers — never double-counted as expenses.</div>
+          <button type="button" class="btn btn-primary" id="openAddGoalBtn"><i data-lucide="plus"></i> Create Goal</button>
+        </div>
+
+        <div id="goalsGrid" class="grid-2"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit Goal Modal -->
+  <div class="modal-overlay hidden" id="goalModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="goalModalTitle">Create Savings Goal</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="goalForm">
+        <div class="modal-body">
+          <input type="hidden" id="goalId">
+          <div class="form-group">
+            <label for="goalName" class="form-label">Goal Name</label>
+            <input type="text" id="goalName" class="input-control" placeholder="e.g., Emergency Fund, Laptop Purchase" required maxlength="100">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="goalTargetAmount" class="form-label">Target Amount</label>
+              <input type="number" id="goalTargetAmount" class="input-control" step="0.01" min="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="goalTargetDate" class="form-label">Target Date</label>
+              <input type="date" id="goalTargetDate" class="input-control" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="goalAccount" class="form-label">Linked Account</label>
+              <select id="goalAccount" class="select-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="goalColor" class="form-label">Color</label>
+              <input type="color" id="goalColor" class="input-control" value="#10b981" style="height:39px;padding:4px;">
+            </div>
+          </div>
+          <div class="form-group mb-0">
+            <label for="goalDescription" class="form-label">Description (optional)</label>
+            <textarea id="goalDescription" class="textarea-control" maxlength="300"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contribution Modal -->
+  <div class="modal-overlay hidden" id="contribModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="contribModalTitle">Add Contribution</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="contribForm">
+        <div class="modal-body">
+          <input type="hidden" id="contribGoalId">
+          <p class="text-muted" id="contribHint" style="font-size:12.5px;margin-top:0;"></p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contribAmount" class="form-label">Amount</label>
+              <input type="number" id="contribAmount" class="input-control" step="0.01" min="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="contribDate" class="form-label">Date</label>
+              <input type="date" id="contribDate" class="input-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contribSourceAccount" class="form-label">Source Account</label>
+            <select id="contribSourceAccount" class="select-control" required></select>
+          </div>
+          <div class="form-group mb-0">
+            <label for="contribNote" class="form-label">Note (optional)</label>
+            <input type="text" id="contribNote" class="input-control" maxlength="240" placeholder="e.g., Monthly transfer">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Record Contribution</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contribution History Modal -->
+  <div class="modal-overlay hidden" id="goalHistoryModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="goalHistoryTitle">Contribution History</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="goalHistoryBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/goals.js"></script>
+</body>
+</html>

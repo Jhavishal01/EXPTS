@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accounts — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="app-main">
+      <div id="topbarMount"></div>
+      <main class="page-content">
+        <div class="page-toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-primary" id="openAddAccountBtn"><i data-lucide="plus"></i> Add Account</button>
+            <button type="button" class="btn btn-secondary" id="openTransferBtn"><i data-lucide="arrow-left-right"></i> Transfer Funds</button>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer;">
+            <input type="checkbox" id="showArchivedToggle">
+            <span>Show archived accounts</span>
+          </label>
+        </div>
+
+        <!-- Currency Summary Cards -->
+        <div id="currencySummaryRow" class="grid-3"></div>
+
+        <!-- Accounts Grid -->
+        <div id="accountsGrid" class="grid-3"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Account Modal -->
+  <div class="modal-overlay hidden" id="accountModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="accountModalTitle">Add Account</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="accountForm">
+        <div class="modal-body">
+          <input type="hidden" id="accountId">
+          <div class="form-group">
+            <label for="accName" class="form-label">Account Name</label>
+            <input type="text" id="accName" class="input-control" placeholder="e.g., SBI Savings, Cash Wallet, HDFC Credit Card" required maxlength="80">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="accType" class="form-label">Account Type</label>
+              <select id="accType" class="select-control" required>
+                <option value="bank">Bank Account</option>
+                <option value="cash">Cash Wallet</option>
+                <option value="savings">Savings Account</option>
+                <option value="digital_wallet">Digital Wallet</option>
+                <option value="credit_card">Credit Card (Liability)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="accCurrency" class="form-label">Currency</label>
+              <select id="accCurrency" class="select-control">
+                <option value="INR">INR (₹)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="accOpeningBalance" class="form-label" id="accOpeningLabel">Opening Balance</label>
+              <input type="number" id="accOpeningBalance" class="input-control" step="0.01" value="0">
+              <div class="form-hint" id="accOpeningHint">Initial available balance for this account.</div>
+            </div>
+            <div class="form-group">
+              <label for="accColor" class="form-label">Color</label>
+              <input type="color" id="accColor" class="input-control" value="#6366f1" style="height:39px;padding:4px;">
+            </div>
+          </div>
+          <div class="form-group mb-0">
+            <label for="accDescription" class="form-label">Description (optional)</label>
+            <textarea id="accDescription" class="textarea-control" maxlength="240" placeholder="Optional note about this account..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveAccountBtn">Save Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Transfer Modal -->
+  <div class="modal-overlay hidden" id="transferModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Transfer Between Accounts</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="transferForm">
+        <div class="modal-body">
+          <p class="text-muted" style="font-size:12.5px;margin-top:0;">Transfers move money between accounts without counting as income or expense. Paying a credit card from a bank account reduces your card liability.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="trFromAccount" class="form-label">From Account</label>
+              <select id="trFromAccount" class="select-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="trToAccount" class="form-label">To Account</label>
+              <select id="trToAccount" class="select-control" required></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="trAmount" class="form-label">Amount</label>
+              <input type="number" id="trAmount" class="input-control" step="0.01" min="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="trDate" class="form-label">Date</label>
+              <input type="date" id="trDate" class="input-control" required>
+            </div>
+          </div>
+          <div class="form-group mb-0">
+            <label for="trTitle" class="form-label">Note (optional)</label>
+            <input type="text" id="trTitle" class="input-control" placeholder="e.g., Credit card bill repayment">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Complete Transfer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/accounts.js"></script>
+</body>
+</html>

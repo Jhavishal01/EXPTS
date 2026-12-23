@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bills &amp; Subscriptions — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="app-main">
+      <div id="topbarMount"></div>
+      <main class="page-content">
+        <div class="page-toolbar">
+          <div class="text-secondary" style="font-size:13px;">Marking a bill paid atomically records an expense transaction and advances the next due date.</div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-secondary" id="refreshBillAlertsBtn"><i data-lucide="bell"></i> Check Reminders</button>
+            <button type="button" class="btn btn-primary" id="openAddBillBtn"><i data-lucide="plus"></i> Add Bill / Subscription</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="billsTableWrap"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Bill Modal -->
+  <div class="modal-overlay hidden" id="billModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="billModalTitle">Add Bill / Subscription</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="billForm">
+        <div class="modal-body">
+          <input type="hidden" id="billId">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billName" class="form-label">Name</label>
+              <input type="text" id="billName" class="input-control" placeholder="e.g., Internet, Hostel Rent, Streaming" required maxlength="100">
+            </div>
+            <div class="form-group">
+              <label for="billKind" class="form-label">Type</label>
+              <select id="billKind" class="select-control">
+                <option value="bill">Recurring Bill</option>
+                <option value="subscription">Subscription</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billAmount" class="form-label">Amount</label>
+              <input type="number" id="billAmount" class="input-control" step="0.01" min="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="billFrequency" class="form-label">Frequency</label>
+              <select id="billFrequency" class="select-control">
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billDueDate" class="form-label">Next Due Date</label>
+              <input type="date" id="billDueDate" class="input-control" required>
+            </div>
+            <div class="form-group">
+              <label for="billReminderDays" class="form-label">Remind Days Before</label>
+              <input type="number" id="billReminderDays" class="input-control" min="0" max="30" value="3">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billAccount" class="form-label">Payment Account</label>
+              <select id="billAccount" class="select-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="billCategory" class="form-label">Expense Category</label>
+              <select id="billCategory" class="select-control" required></select>
+            </div>
+          </div>
+          <div class="form-group mb-0">
+            <label for="billNotes" class="form-label">Notes (optional)</label>
+            <textarea id="billNotes" class="textarea-control" maxlength="240"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment History Modal -->
+  <div class="modal-overlay hidden" id="billHistoryModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="billHistoryTitle">Payment History</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="billHistoryBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/bills.js"></script>
+</body>
+</html>

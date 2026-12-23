@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="app-main">
+      <div id="topbarMount"></div>
+      <main class="page-content">
+        <div class="page-toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-primary" id="openAddTxnBtn"><i data-lucide="plus"></i> Add Transaction</button>
+            <button type="button" class="btn btn-secondary" id="openCategoriesBtn"><i data-lucide="tags"></i> Categories</button>
+            <button type="button" class="btn btn-secondary" id="openCsvImportBtn"><i data-lucide="upload"></i> Import CSV</button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-secondary" id="exportCsvBtn"><i data-lucide="download"></i> Export CSV</button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-3">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;">
+            <div>
+              <label for="filterSearch" class="form-label">Search</label>
+              <input type="search" id="filterSearch" class="input-control" placeholder="Title, notes, or tag">
+            </div>
+            <div>
+              <label for="filterType" class="form-label">Type</label>
+              <select id="filterType" class="select-control">
+                <option value="">All types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+                <option value="transfer">Transfer</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterCategory" class="form-label">Category</label>
+              <select id="filterCategory" class="select-control"><option value="">All categories</option></select>
+            </div>
+            <div>
+              <label for="filterAccount" class="form-label">Account</label>
+              <select id="filterAccount" class="select-control"><option value="">All accounts</option></select>
+            </div>
+            <div>
+              <label for="filterStartDate" class="form-label">From</label>
+              <input type="date" id="filterStartDate" class="input-control">
+            </div>
+            <div>
+              <label for="filterEndDate" class="form-label">To</label>
+              <input type="date" id="filterEndDate" class="input-control">
+            </div>
+            <div>
+              <label for="filterSort" class="form-label">Sort by</label>
+              <select id="filterSort" class="select-control">
+                <option value="date:desc">Date (Newest first)</option>
+                <option value="date:asc">Date (Oldest first)</option>
+                <option value="amount:desc">Amount (High to low)</option>
+                <option value="amount:asc">Amount (Low to high)</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-primary" id="applyFiltersBtn" style="flex:1;">Filter</button>
+              <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ledger Table -->
+        <div class="card">
+          <div id="txnTableContainer"></div>
+          <div class="pagination" id="txnPagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Transaction Modal -->
+  <div class="modal-overlay hidden" id="txnModal" role="dialog" aria-modal="true" aria-labelledby="txnModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="txnModalTitle">Add Transaction</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="txnForm">
+        <div class="modal-body">
+          <input type="hidden" id="txnId">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="txnType" class="form-label">Type</label>
+              <select id="txnType" class="select-control" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+                <option value="transfer">Transfer</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="txnDate" class="form-label">Date</label>
+              <input type="date" id="txnDate" class="input-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="txnTitle" class="form-label">Title</label>
+            <input type="text" id="txnTitle" class="input-control" placeholder="e.g., Grocery purchase, Monthly salary" maxlength="120" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="txnAmount" class="form-label">Amount</label>
+              <input type="number" id="txnAmount" class="input-control" step="0.01" min="0.01" placeholder="0.00" required>
+            </div>
+            <div class="form-group">
+              <label for="txnPaymentMethod" class="form-label">Payment Method</label>
+              <select id="txnPaymentMethod" class="select-control">
+                <option value="upi">UPI</option>
+                <option value="bank_transfer">Bank Transfer</option>
+                <option value="debit_card">Debit Card</option>
+                <option value="credit_card">Credit Card</option>
+                <option value="cash">Cash</option>
+                <option value="wallet">Digital Wallet</option>
+                <option value="net_banking">Net Banking</option>
+                <option value="cheque">Cheque</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="txnAccount" class="form-label" id="txnAccountLabel">Account</label>
+              <select id="txnAccount" class="select-control" required></select>
+            </div>
+            <div class="form-group" id="txnCategoryGroup">
+              <label for="txnCategory" class="form-label">Category</label>
+              <select id="txnCategory" class="select-control"></select>
+            </div>
+            <div class="form-group hidden" id="txnDestAccountGroup">
+              <label for="txnDestAccount" class="form-label">Destination Account</label>
+              <select id="txnDestAccount" class="select-control"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="txnTags" class="form-label">Tags (optional, comma-separated)</label>
+            <input type="text" id="txnTags" class="input-control" placeholder="e.g., hostel, monthly, essential">
+          </div>
+
+          <div class="form-group mb-0">
+            <label for="txnDescription" class="form-label">Description (optional)</label>
+            <textarea id="txnDescription" class="textarea-control" maxlength="500" placeholder="Additional notes..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTxnBtn">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Transaction Details Modal -->
+  <div class="modal-overlay hidden" id="txnDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Transaction Details</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="txnDetailBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Categories Modal -->
+  <div class="modal-overlay hidden" id="categoriesModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Manage Categories</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="categoryForm" class="mb-3">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="catName" class="form-label">Category Name</label>
+              <input type="text" id="catName" class="input-control" placeholder="e.g., Gym Membership" required maxlength="50">
+            </div>
+            <div class="form-group">
+              <label for="catType" class="form-label">Type</label>
+              <select id="catType" class="select-control">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="catBucket" class="form-label">50/30/20 Bucket</label>
+              <select id="catBucket" class="select-control">
+                <option value="needs">Needs (50%)</option>
+                <option value="wants" selected>Wants (30%)</option>
+                <option value="savings">Savings (20%)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="catColor" class="form-label">Color</label>
+              <input type="color" id="catColor" class="input-control" value="#6366f1" style="height:39px;padding:4px;">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><i data-lucide="plus"></i> Add Custom Category</button>
+        </form>
+        <div id="categoriesList" class="list-stack" style="max-height:260px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV Import Modal -->
+  <div class="modal-overlay hidden" id="csvImportModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 class="modal-title">Import Transactions from CSV</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+          <p class="text-secondary mb-0" style="font-size:13px;">Upload a .csv file (max 2 MB, up to 1,000 rows). Duplicates are automatically flagged.</p>
+          <a href="/api/import/template" class="btn btn-secondary btn-sm"><i data-lucide="download"></i> Download Template</a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="csvFileInput" class="form-label">CSV File</label>
+            <input type="file" id="csvFileInput" class="input-control" accept=".csv,text/csv">
+          </div>
+          <div class="form-group">
+            <label for="csvDefaultAccount" class="form-label">Default Account (if column blank)</label>
+            <select id="csvDefaultAccount" class="select-control"><option value="">None</option></select>
+          </div>
+        </div>
+
+        <div id="csvMappingSection" class="hidden mb-3">
+          <div class="card-title mb-2">Column Mapping</div>
+          <div id="csvMappingGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;"></div>
+          <button type="button" class="btn btn-secondary btn-sm mt-2" id="revalidateCsvBtn">Re-validate with Mapping</button>
+        </div>
+
+        <div id="csvPreviewSummary" class="hidden mb-2"></div>
+        <div id="csvPreviewTable" class="table-wrap" style="max-height:260px;overflow:auto;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button type="button" class="btn btn-secondary" id="previewCsvBtn">Preview &amp; Validate</button>
+        <button type="button" class="btn btn-primary hidden" id="confirmCsvImportBtn">Confirm Import</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/transactions.js"></script>
+</body>
+</html>

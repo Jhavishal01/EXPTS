@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="app-main">
+      <div id="topbarMount"></div>
+      <main class="page-content">
+        <!-- Custom Date Range Bar -->
+        <div id="customRangeBar" class="custom-range-bar hidden">
+          <div>
+            <label for="dashStartDate" class="form-label">Start Date</label>
+            <input type="date" id="dashStartDate" class="input-control">
+          </div>
+          <div>
+            <label for="dashEndDate" class="form-label">End Date</label>
+            <input type="date" id="dashEndDate" class="input-control">
+          </div>
+          <button type="button" class="btn btn-primary" id="applyCustomRangeBtn">Apply</button>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="page-toolbar">
+          <div class="toolbar-group">
+            <select id="dashCurrencySelect" class="select-control select-compact hidden" aria-label="Dashboard currency"></select>
+            <span id="dashPeriodBadge" class="badge badge-neutral">This Month</span>
+          </div>
+          <div class="toolbar-group">
+            <a href="/accounts.html" class="btn btn-secondary btn-sm"><i data-lucide="landmark"></i> Manage Accounts</a>
+            <a href="/transactions.html?new=1" class="btn btn-primary btn-sm"><i data-lucide="plus"></i> Add Transaction</a>
+          </div>
+        </div>
+
+        <div id="mixedCurrencyBanner" class="alert alert-info hidden">
+          <i data-lucide="info"></i>
+          <span>You hold accounts in multiple currencies. Totals are shown per selected currency without unverified FX conversion.</span>
+        </div>
+
+        <div id="noAccountsBanner" class="alert alert-warning hidden">
+          <i data-lucide="alert-circle"></i>
+          <span>Welcome! Create your first account (e.g., Bank Account or Cash Wallet) on the <a href="/accounts.html" class="auth-link" style="text-decoration:underline;">Accounts page</a> before recording transactions.</span>
+        </div>
+
+        <!-- Summary KPI Cards -->
+        <section class="grid-kpi" id="kpiGrid" aria-label="Financial summary">
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Total Account Balance</span><span class="kpi-icon"><i data-lucide="wallet"></i></span></div>
+            <div class="kpi-value" id="kpiBalance"><div class="skeleton skeleton-kpi"></div></div>
+            <div class="kpi-meta" id="kpiBalanceMeta">Net worth across accounts</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Total Income</span><span class="kpi-icon income"><i data-lucide="trending-up"></i></span></div>
+            <div class="kpi-value text-income" id="kpiIncome"><div class="skeleton skeleton-kpi"></div></div>
+            <div class="kpi-meta" id="kpiIncomeMeta">For selected period</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Total Expenses</span><span class="kpi-icon expense"><i data-lucide="trending-down"></i></span></div>
+            <div class="kpi-value text-expense" id="kpiExpense"><div class="skeleton skeleton-kpi"></div></div>
+            <div class="kpi-meta" id="kpiExpenseMeta">For selected period</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Net Savings</span><span class="kpi-icon"><i data-lucide="piggy-bank"></i></span></div>
+            <div class="kpi-value" id="kpiSavings"><div class="skeleton skeleton-kpi"></div></div>
+            <div class="kpi-meta" id="kpiSavingsMeta">Income minus expenses</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Savings Rate</span><span class="kpi-icon income"><i data-lucide="percent"></i></span></div>
+            <div class="kpi-value" id="kpiSavingsRate"><div class="skeleton skeleton-kpi"></div></div>
+            <div class="kpi-meta" id="kpiSavingsRateMeta">Share of income saved</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Monthly Budget Utilization</span><span class="kpi-icon warning"><i data-lucide="gauge"></i></span></div>
+            <div class="kpi-value" id="kpiBudgetUtil"><div class="skeleton skeleton-kpi"></div></div>
+            <div class="kpi-meta" id="kpiBudgetMeta">Against monthly category limits</div>
+          </div>
+        </section>
+
+        <!-- Primary Charts -->
+        <section class="grid-asymmetric">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Income vs Expense</h2>
+                <p class="card-subtitle">Comparison across the selected reporting period</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="incomeExpenseChart"></canvas>
+              <div class="chart-empty hidden" id="incomeExpenseEmpty">No income or expense records for this period.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Category-wise Expenses</h2>
+                <p class="card-subtitle" id="highestCatLabel">Highest category: —</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="categoryDoughnutChart"></canvas>
+              <div class="chart-empty hidden" id="categoryEmpty">No expenses categorized for this period.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Trend Charts -->
+        <section class="grid-3">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Savings Trend</h2>
+                <p class="card-subtitle">Net savings over the past 6 months</p>
+              </div>
+            </div>
+            <div class="chart-container chart-container-sm">
+              <canvas id="savingsTrendChart"></canvas>
+              <div class="chart-empty hidden" id="savingsTrendEmpty">Add transactions to see savings trend.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Monthly Spending Trend</h2>
+                <p class="card-subtitle">Total expenses per month</p>
+              </div>
+            </div>
+            <div class="chart-container chart-container-sm">
+              <canvas id="spendingTrendChart"></canvas>
+              <div class="chart-empty hidden" id="spendingTrendEmpty">No spending history yet.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Account Balance Distribution</h2>
+                <p class="card-subtitle">Active accounts in selected currency</p>
+              </div>
+            </div>
+            <div class="chart-container chart-container-sm">
+              <canvas id="accountDistChart"></canvas>
+              <div class="chart-empty hidden" id="accountDistEmpty">No account balances recorded yet.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Additional Sections -->
+        <section class="grid-asymmetric">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Transactions</h2>
+                <p class="card-subtitle">Latest entries from your ledger</p>
+              </div>
+              <a href="/transactions.html" class="btn btn-ghost btn-sm">View all</a>
+            </div>
+            <div id="recentTransactionsWrap"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Budget Progress</h2>
+                <p class="card-subtitle">Monthly spending against limits</p>
+              </div>
+              <a href="/budgets.html" class="btn btn-ghost btn-sm">Manage</a>
+            </div>
+            <div id="budgetProgressWrap"></div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Upcoming Bills &amp; Subscriptions</h2>
+                <p class="card-subtitle">Stay ahead of due dates</p>
+              </div>
+              <a href="/bills.html" class="btn btn-ghost btn-sm">View all</a>
+            </div>
+            <div id="upcomingBillsWrap"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Savings Goal Progress</h2>
+                <p class="card-subtitle">Track active financial targets</p>
+              </div>
+              <a href="/goals.html" class="btn btn-ghost btn-sm">View all</a>
+            </div>
+            <div id="savingsGoalsWrap"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/vendor/chart.umd.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budgets — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="app-main">
+      <div id="topbarMount"></div>
+      <main class="page-content">
+        <div class="page-toolbar">
+          <div class="toolbar-group">
+            <select id="budgetMonthSelect" class="select-control select-compact" aria-label="Month"></select>
+            <select id="budgetYearSelect" class="select-control select-compact" aria-label="Year"></select>
+            <select id="budgetCurrencySelect" class="select-control select-compact" aria-label="Currency">
+              <option value="INR">INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-secondary" id="openGuideModalBtn"><i data-lucide="sliders-horizontal"></i> Customize 50/30/20 Guide</button>
+            <button type="button" class="btn btn-primary" id="openAddBudgetBtn"><i data-lucide="plus"></i> Create Budget</button>
+          </div>
+        </div>
+
+        <!-- Monthly Budget Overview KPIs -->
+        <section class="grid-3">
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Total Monthly Budget</span><span class="kpi-icon"><i data-lucide="pie-chart"></i></span></div>
+            <div class="kpi-value" id="budgetTotalLimit">—</div>
+            <div class="kpi-meta" id="budgetCountMeta">0 categories budgeted</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Actual Spending</span><span class="kpi-icon expense"><i data-lucide="credit-card"></i></span></div>
+            <div class="kpi-value text-expense" id="budgetTotalSpent">—</div>
+            <div class="kpi-meta" id="budgetUtilMeta">0% utilized</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Remaining Budget</span><span class="kpi-icon income"><i data-lucide="shield-check"></i></span></div>
+            <div class="kpi-value" id="budgetTotalRemaining">—</div>
+            <div class="kpi-meta" id="budgetRemainMeta">Within limits</div>
+          </div>
+        </section>
+
+        <!-- Category Budgets -->
+        <div class="card mb-3">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Category-wise Monthly Budgets</h2>
+              <p class="card-subtitle">Alerts trigger automatically when spending reaches your configured threshold</p>
+            </div>
+          </div>
+          <div id="budgetItemsWrap"></div>
+        </div>
+
+        <!-- Optional 50/30/20 Guide -->
+        <div class="card" id="guide503020Card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">50/30/20 Budgeting Guide (Informational)</h2>
+              <p class="card-subtitle" id="guideSubtitle">Compare your actual monthly allocation against customizable Needs / Wants / Savings targets.</p>
+            </div>
+          </div>
+          <div id="guideBreakdownWrap" class="grid-3 mb-0"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Budget Modal -->
+  <div class="modal-overlay hidden" id="budgetModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="budgetModalTitle">Create Budget</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="budgetForm">
+        <div class="modal-body">
+          <input type="hidden" id="budgetId">
+          <div class="form-group">
+            <label for="budgetCategory" class="form-label">Expense Category</label>
+            <select id="budgetCategory" class="select-control" required></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="budgetLimit" class="form-label">Monthly Spending Limit</label>
+              <input type="number" id="budgetLimit" class="input-control" step="0.01" min="0.01" placeholder="5000" required>
+            </div>
+            <div class="form-group">
+              <label for="budgetThreshold" class="form-label">Warning Threshold (%)</label>
+              <input type="number" id="budgetThreshold" class="input-control" min="10" max="100" value="80" required>
+            </div>
+          </div>
+          <div class="form-group mb-0">
+            <label for="budgetNotes" class="form-label">Notes (optional)</label>
+            <textarea id="budgetNotes" class="textarea-control" maxlength="240"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Budget</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 50/30/20 Guide Customization Modal -->
+  <div class="modal-overlay hidden" id="guideModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Customize 50/30/20 Guide</h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="guideForm">
+        <div class="modal-body">
+          <p class="text-muted" style="font-size:12.5px;margin-top:0;">Percentages must add up to exactly 100%. This guide is informational and customizable to your personal goals.</p>
+          <div class="checkbox-row">
+            <label for="guideEnabled">Show 50/30/20 guide on Budgets page</label>
+            <input type="checkbox" id="guideEnabled" checked>
+          </div>
+          <div class="form-row mt-2">
+            <div class="form-group">
+              <label for="guideNeeds" class="form-label">Needs (%)</label>
+              <input type="number" id="guideNeeds" class="input-control" min="0" max="100" value="50" required>
+            </div>
+            <div class="form-group">
+              <label for="guideWants" class="form-label">Wants (%)</label>
+              <input type="number" id="guideWants" class="input-control" min="0" max="100" value="30" required>
+            </div>
+          </div>
+          <div class="form-group mb-0">
+            <label for="guideSavings" class="form-label">Savings (%)</label>
+            <input type="number" id="guideSavings" class="input-control" min="0" max="100" value="20" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Guide</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/budgets.js"></script>
+</body>
+</html>

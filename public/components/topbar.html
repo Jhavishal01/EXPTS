@@ -1,0 +1,69 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu">
+      <i data-lucide="menu"></i>
+    </button>
+    <div class="page-heading">
+      <h1 class="topbar-title" id="topbarTitle">Overview</h1>
+      <p class="topbar-subtitle" id="topbarSubtitle"></p>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <form class="topbar-search" id="globalSearchForm" role="search">
+      <i data-lucide="search" class="search-icon"></i>
+      <input type="search" id="globalSearchInput" placeholder="Search transactions..." aria-label="Search transactions">
+    </form>
+
+    <div class="topbar-range-wrap" id="topbarRangeWrap">
+      <select id="globalRangeSelect" class="select-control select-compact" aria-label="Date range">
+        <option value="today">Today</option>
+        <option value="this_week">This week</option>
+        <option value="this_month" selected>This month</option>
+        <option value="last_month">Last month</option>
+        <option value="last_3_months">Last 3 months</option>
+        <option value="last_6_months">Last 6 months</option>
+        <option value="this_year">This year</option>
+        <option value="custom">Custom range</option>
+      </select>
+    </div>
+
+    <a href="/notifications.html" class="icon-btn notification-btn" aria-label="Notifications">
+      <i data-lucide="bell"></i>
+      <span class="dot-badge hidden" id="topbarUnreadDot"></span>
+    </a>
+
+    <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light or dark theme" title="Toggle theme">
+      <i data-lucide="sun" id="themeIconSun"></i>
+      <i data-lucide="moon" id="themeIconMoon"></i>
+    </button>
+
+    <div class="profile-menu" id="profileMenu">
+      <button type="button" class="profile-trigger" id="profileMenuBtn" aria-expanded="false" aria-haspopup="menu">
+        <span class="avatar" id="topbarAvatar">U</span>
+        <span class="profile-name" id="topbarUserName">Account</span>
+        <i data-lucide="chevron-down" class="chevron-icon"></i>
+      </button>
+      <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+        <div class="dropdown-header">
+          <div class="dropdown-name" id="dropdownUserName">User</div>
+          <div class="dropdown-email" id="dropdownUserEmail"></div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <a href="/settings.html" class="dropdown-item" role="menuitem">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+        <a href="/reports.html" class="dropdown-item" role="menuitem">
+          <i data-lucide="file-text"></i>
+          <span>Reports</span>
+        </a>
+        <div class="dropdown-divider"></div>
+        <button type="button" class="dropdown-item text-danger" id="dropdownLogoutBtn" role="menuitem">
+          <i data-lucide="log-out"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

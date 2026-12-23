@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — Expense Tracker System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="app-main">
+      <div id="topbarMount"></div>
+      <main class="page-content">
+        <div class="card mb-3">
+          <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+            <div>
+              <label for="reportRange" class="form-label">Reporting Period</label>
+              <select id="reportRange" class="select-control">
+                <option value="this_week">This Week</option>
+                <option value="this_month" selected>This Month</option>
+                <option value="last_month">Last Month</option>
+                <option value="last_3_months">Last 3 Months</option>
+                <option value="this_year">This Year</option>
+                <option value="custom">Custom Range</option>
+              </select>
+            </div>
+            <div id="repStartWrap" class="hidden">
+              <label for="reportStartDate" class="form-label">Start Date</label>
+              <input type="date" id="reportStartDate" class="input-control">
+            </div>
+            <div id="repEndWrap" class="hidden">
+              <label for="reportEndDate" class="form-label">End Date</label>
+              <input type="date" id="reportEndDate" class="input-control">
+            </div>
+            <div>
+              <label for="reportCurrency" class="form-label">Currency</label>
+              <select id="reportCurrency" class="select-control">
+                <option value="INR">INR (₹)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary" id="previewReportBtn"><i data-lucide="refresh-cw"></i> Preview</button>
+            <button type="button" class="btn btn-primary" id="downloadPdfBtn"><i data-lucide="file-down"></i> Download PDF Report</button>
+            <button type="button" class="btn btn-secondary" id="downloadCsvBtn"><i data-lucide="download"></i> Export CSV</button>
+          </div>
+        </div>
+
+        <div id="reportPreviewContainer"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>
